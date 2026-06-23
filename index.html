@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seguros Ripley · Protección Celulares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="logo-text">seguros <strong>ripley</strong></span>
+      <div class="logo-line">
+        <span style="background:#E53E3E;width:16px"></span>
+        <span style="background:#F5A623;width:12px"></span>
+        <span style="background:#6B2D8B;width:20px"></span>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">
+        <i class="ti ti-home"></i> Inicio
+      </button>
+      <button class="nav-tab" data-tab="siniestros" onclick="switchTab('siniestros')">
+        <i class="ti ti-shield-exclamation"></i> Siniestros
+      </button>
+      <button class="nav-tab" data-tab="contacto" onclick="switchTab('contacto')">
+        <i class="ti ti-message"></i> Contacto
+      </button>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('cotizadorCard').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-calculator"></i> Cotizar
+    </button>
+  </nav>
+
+  <!-- ===== TAB: HOME ===== -->
+  <div id="tab-home" class="tab-content active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow"><i class="ti ti-shield-check"></i> Plan de Protección Celulares</div>
+        <h1>Tu celular protegido desde el primer día</h1>
+        <p>Cobertura ante daños accidentales, robo y hurto. Sin papeleos, activación inmediata y 100% digital.</p>
+        <div class="hero-pills">
+          <span><i class="ti ti-bolt"></i> Sin periodo de espera</span>
+          <span><i class="ti ti-world"></i> Cobertura internacional 90 días</span>
+          <span><i class="ti ti-device-mobile"></i> Solo equipos nuevos</span>
+        </div>
+      </div>
+      <div class="hero-right" id="cotizadorCard">
+        <div class="cotizador-header">
+          <i class="ti ti-calculator"></i>
+          <span>Cotiza tu seguro</span>
+        </div>
+        <div class="product-chip">
+          <i class="ti ti-device-mobile"></i>
+          Celular
+        </div>
+        <div class="input-wrap">
+          <label for="precioInput">Precio de lista del celular (CLP)</label>
+          <div class="input-field-wrap">
+            <i class="ti ti-currency-dollar input-icon"></i>
+            <input id="precioInput" type="text" placeholder="Ej: 450.000" oninput="handleInput(this)" autocomplete="off" />
+          </div>
+        </div>
+        <div id="cotizadorResult"></div>
+      </div>
+    </section>
+
+    <!-- PLANS (rendered here dynamically) -->
+    <div id="plansSection" style="display:none">
+      <section class="plans-wrap">
+        <div class="plans-title">Elige tu plan</div>
+        <div class="plans-grid" id="plansGrid"></div>
+      </section>
+    </div>
+
+    <!-- COBERTURAS -->
+    <section class="section-light" id="coberturas">
+      <div class="section-header-bar">¿Qué cubre tu seguro?</div>
+      <div class="product-banner"><i class="ti ti-shield"></i> Plan de Protección Celulares · Daño + Robo</div>
+      <div class="cob-grid">
+        <div class="cob-card">
+          <i class="ti ti-tool"></i>
+          <h4>Daños Accidentales</h4>
+          <p>Rotura de pantalla y daños por líquidos. Reparación en servicio técnico oficial.</p>
+        </div>
+        <div class="cob-card">
+          <i class="ti ti-lock"></i>
+          <h4>Robo con Violencia</h4>
+          <p>Cobertura ante robo. Recupera tu equipo o recibe una Gift Card Ripley.</p>
+        </div>
+        <div class="cob-card">
+          <i class="ti ti-world"></i>
+          <h4>Cobertura Internacional</h4>
+          <p>Protección garantizada en cualquier país por hasta 90 días continuos.</p>
+        </div>
+        <div class="cob-card">
+          <i class="ti ti-refresh"></i>
+          <h4>Reparación o Reemplazo</h4>
+          <p>Reparamos con técnicos certificados. Si no es reparable, te indemnizamos.</p>
+        </div>
+        <div class="cob-card">
+          <i class="ti ti-certificate"></i>
+          <h4>Servicio Técnico Oficial</h4>
+          <p>Solo centros autorizados realizan las reparaciones.</p>
+        </div>
+        <div class="cob-card">
+          <i class="ti ti-gift"></i>
+          <h4>Gift Card 70%</h4>
+          <p>En caso de robo o equipo irreparable, recibes Gift Card por el 70% del valor.</p>
+        </div>
+      </div>
+      <div class="black-strip">
+        <span><i class="ti ti-credit-card"></i> Pago único al comprar</span>
+        <span><i class="ti ti-calendar"></i> Vigencia 1 año</span>
+        <span><i class="ti ti-bolt"></i> Activación inmediata</span>
+        <span><i class="ti ti-device-mobile"></i> 100% digital</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-white" id="faq">
+      <div class="section-header-bar">Preguntas frecuentes</div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+  </div><!-- /tab-home -->
+
+  <!-- ===== TAB: SINIESTROS ===== -->
+  <div id="tab-siniestros" class="tab-content">
+
+    <section class="section-hero-small">
+      <div class="page-hero-inner">
+        <i class="ti ti-shield-exclamation hero-page-icon"></i>
+        <h2>Gestión de Siniestros</h2>
+        <p>Todo se resuelve 100% online. Nunca necesitas ir a tienda.</p>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="section-header-bar">Proceso paso a paso</div>
+      <div class="nota-info">
+        <i class="ti ti-info-circle"></i>
+        <span>Dentro de <strong>48–72 hrs</strong> post-compra recibirás un correo de bienvenida con acceso a la APP Insurama. Si sufres un siniestro antes de recibirlo, llama al <strong>+56 2 2582 2272</strong></span>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num p1"><i class="ti ti-speakerphone"></i></div>
+          <div class="step-label">1. Denuncia</div>
+          <div class="step-desc">APP Insurama o portal web cliente.insurama.cl</div>
+        </div>
+        <div class="step-arrow"><i class="ti ti-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num p2"><i class="ti ti-file-text"></i></div>
+          <div class="step-label">2. Documentación</div>
+          <div class="step-desc">Fotos del daño o denuncia policial + boleta</div>
+        </div>
+        <div class="step-arrow"><i class="ti ti-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num p1"><i class="ti ti-search"></i></div>
+          <div class="step-label">3. Validación</div>
+          <div class="step-desc">Insurama revisa y aprueba en plataforma</div>
+        </div>
+        <div class="step-arrow"><i class="ti ti-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num p2"><i class="ti ti-check"></i></div>
+          <div class="step-label">4. Resolución</div>
+          <div class="step-desc">Reparación sin costo o Gift Card 70%</div>
+        </div>
+      </div>
+      <div class="alert-yellow">
+        <i class="ti ti-alert-triangle"></i>
+        <span><strong>Deducible:</strong> El cliente paga el 30% del valor del equipo al declarar. El 70% restante se cubre con Gift Card Ripley.</span>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="section-header-bar">¿Qué pasa según el tipo de siniestro?</div>
+      <div class="cases-grid">
+        <div class="case-card">
+          <div class="case-header c-purple">
+            <i class="ti ti-shield-lock"></i> Caso: Robo
+          </div>
+          <div class="case-body">
+            <div class="case-step"><div class="cnum p1">1</div><span>Denuncia en APP o portal Insurama</span></div>
+            <div class="case-step"><div class="cnum p1">2</div><span>Denuncia formal en Fiscalía con marca, modelo, IMEI, lugar y hora + boleta de compra</span></div>
+            <div class="case-step"><div class="cnum p1">3</div><span>Insurama valida y aprueba</span></div>
+            <div class="case-step"><div class="cnum p1">4</div><span>Gift Card por el 70% del valor del equipo</span></div>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-header c-dark">
+            <i class="ti ti-tool"></i> Caso: Daño reparable
+          </div>
+          <div class="case-body">
+            <div class="case-step"><div class="cnum p2">1</div><span>Denuncia en APP o portal Insurama</span></div>
+            <div class="case-step"><div class="cnum p2">2</div><span>Fotos del equipo (todas las caras + detalle del daño) + boleta de compra</span></div>
+            <div class="case-step"><div class="cnum p2">3</div><span>Envío a red de servicio técnico oficial</span></div>
+            <div class="case-step"><div class="cnum p2">4</div><span>Reparación sin costo adicional</span></div>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-header c-gray">
+            <i class="ti ti-x"></i> Caso: Daño irreparable
+          </div>
+          <div class="case-body">
+            <div class="case-step"><div class="cnum pg">1</div><span>Denuncia en APP o portal Insurama</span></div>
+            <div class="case-step"><div class="cnum pg">2</div><span>Servicio técnico certifica que no es reparable</span></div>
+            <div class="case-step"><div class="cnum pg">3</div><span>Insurama aprueba el siniestro</span></div>
+            <div class="case-step"><div class="cnum pg">4</div><span>Gift Card por el 70% del valor del equipo</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="section-header-bar">Documentos requeridos</div>
+      <div class="docs-grid">
+        <div class="doc-card">
+          <div class="doc-header c-purple"><i class="ti ti-user-search"></i> Caso Robo</div>
+          <div class="doc-body">
+            <div class="doc-item"><i class="ti ti-file-description"></i><span><strong>Denuncia formal en Fiscalía</strong> — no vale parte policial general. Debe incluir: marca, modelo, IMEI, descripción detallada, lugar y hora.</span></div>
+            <div class="doc-item"><i class="ti ti-receipt"></i><span>Boleta o Factura de compra del equipo</span></div>
+            <div class="doc-item"><i class="ti ti-map-pin-off"></i><span>Activación de "Modo Perdido" en el teléfono (si aplica)</span></div>
+            <div class="doc-item"><i class="ti ti-plane"></i><span>En el extranjero: denuncia en el país donde ocurrió + bloqueo IMEI en la compañía telefónica</span></div>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-header c-dark"><i class="ti ti-tool"></i> Caso Daño</div>
+          <div class="doc-body">
+            <div class="doc-item"><i class="ti ti-receipt"></i><span>Boleta o Factura de compra del equipo</span></div>
+            <div class="doc-item"><i class="ti ti-camera"></i><span>Fotografías del equipo dañado — todas las caras + detalle específico del daño</span></div>
+            <div class="tip-box">
+              <i class="ti ti-bulb"></i>
+              <span><strong>TIP vendedor:</strong> Recuérdale al cliente guardar la boleta al momento de la venta. Es el documento más importante para cualquier siniestro.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="alert-dark-full">
+      <i class="ti ti-device-mobile"></i>
+      El cliente NUNCA debe venir a tienda para gestionar un siniestro — todo es 100% por Insurama.
+    </div>
+
+  </div><!-- /tab-siniestros -->
+
+  <!-- ===== TAB: CONTACTO ===== -->
+  <div id="tab-contacto" class="tab-content">
+
+    <section class="section-hero-small">
+      <div class="page-hero-inner">
+        <i class="ti ti-message hero-page-icon"></i>
+        <h2>Contacto</h2>
+        <p>Estamos disponibles todos los días de 10:00 a 22:00 hrs.</p>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="contacto-grid">
+        <div class="contact-info-card">
+          <h3><i class="ti ti-headset"></i> Insurama Atención al Cliente</h3>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="ti ti-phone-call"></i></div>
+            <div>
+              <strong>Teléfono</strong>
+              <span>+56 2 2582 2272</span>
+              <small>Lunes a Domingo · 10:00 – 22:00</small>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="ti ti-mail"></i></div>
+            <div>
+              <strong>Email</strong>
+              <span>clientes@insurama.cl</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="ti ti-world"></i></div>
+            <div>
+              <strong>Portal web</strong>
+              <span>cliente.insurama.cl</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="ti ti-device-mobile"></i></div>
+            <div>
+              <strong>App Insurama</strong>
+              <span>App Store · Google Play</span>
+            </div>
+          </div>
+          <div class="exclusiones-box">
+            <div class="excl-title"><i class="ti ti-circle-x"></i> Exclusiones importantes</div>
+            <ul>
+              <li>Rayaduras o desgaste normal</li>
+              <li>Daños intencionales o por negligencia</li>
+              <li>Pérdida o extravío del equipo</li>
+              <li>Accesorios no originales</li>
+              <li>Equipos reacondicionados</li>
+              <li>Hurto sin violencia</li>
+            </ul>
+          </div>
+        </div>
+        <div class="contact-form-card">
+          <h3><i class="ti ti-send"></i> Envíanos tu consulta</h3>
+          <div id="formContent">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" placeholder="Tu nombre" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="tu@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Teléfono (opcional)</label>
+              <input type="tel" placeholder="+56 9 XXXX XXXX" />
+            </div>
+            <div class="form-group">
+              <label>¿Sobre qué consultas?</label>
+              <select>
+                <option>Cotización</option>
+                <option>Siniestro</option>
+                <option>Información general</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tu consulta</label>
+              <textarea rows="4" placeholder="Escribe tu consulta aquí..."></textarea>
+            </div>
+            <button class="btn-submit" onclick="submitForm()">
+              <i class="ti ti-send"></i> Enviar consulta
+            </button>
+          </div>
+          <div class="success-msg" id="successMsg">
+            <i class="ti ti-circle-check"></i>
+            <strong>¡Consulta enviada!</strong>
+            <span>Te contactaremos pronto al correo indicado.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /tab-contacto -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">seguros <strong>ripley</strong> <span class="footer-x">× Insurama</span></div>
+    <div class="footer-links">
+      <a onclick="switchTab('home')">Inicio</a>
+      <a onclick="switchTab('siniestros')">Siniestros</a>
+      <a onclick="switchTab('contacto')">Contacto</a>
+    </div>
+    <div class="footer-legal">Todos los precios en CLP. Sujeto a condiciones del contrato. © 2026 Seguros Ripley.</div>
+  </footer>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
